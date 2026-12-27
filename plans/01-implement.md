@@ -119,7 +119,7 @@ Standard `{ok, data}` JSON envelope. All output to stdout, errors to stderr.
 2. Implement `config.ts` (dotenv, validate `REDIRECT_PIZZA_API_KEY`)
 3. Implement `api.ts` (fetch wrapper: base URL, bearer auth, JSON parsing, error handling)
 4. Implement commands in priority order:
-   - `redirects` (most important — needed for the triggmagic domain forwarding task)
+   - `redirects` (most important — needed for the client domain forwarding task)
    - `domains` (needed to check DNS verification status)
    - `team` (simple, good for testing)
    - `analytics`
@@ -135,8 +135,8 @@ Standard `{ok, data}` JSON envelope. All output to stdout, errors to stderr.
 ```bash
 # Create a redirect with path forwarding
 redirect-pizza-cli redirects create \
-  --source triggmagiccorporate.com \
-  --destination https://triggmagic.com \
+  --source old.example.com \
+  --destination https://www.example.com/ \
   --type permanent \
   --uri-forwarding \
   --keep-query-string
@@ -151,10 +151,10 @@ redirect-pizza-cli domains check-dns 12345
 redirect-pizza-cli team
 
 # Test a redirect
-redirect-pizza-cli test https://triggmagiccorporate.com/contact
+redirect-pizza-cli test https://old.example.com
 ```
 
-## After Building: Set Up Trigg's Redirects
+## After Building: Set Up the client's Redirects
 
 Once the CLI is built, the workflow for the 4 cold email domains is:
 
