@@ -59,9 +59,40 @@ redirect-pizza-cli test <url>           # Test redirect chain
 redirect-pizza-cli qr <url> [--size N] [--format png|svg]  # Get QR code URL
 ```
 
-## Output
+## Response Format
 
-All commands output JSON to stdout: `{"ok": true, "data": {...}}` on success, `{"ok": false, "error": "...", "code": "..."}` on failure.
+All commands return a wrapper object:
+
+- Success: `{"ok": true, "data": ...}`
+- Error: `{"ok": false, "error": "...", "code": "..."}`
+
+### `domains list`
+Returns an object (not a plain array). `data` is paginated and contains a nested `data` array:
+
+```json
+{
+  "ok": true,
+  "data": {
+    "data": [
+      {
+        "id": 764527338,
+        "fqdn": "triggeventmagic.com",
+        "is_root_domain": true,
+        "dns": {
+          "verified": true,
+          "required_settings": [{"type": "A", "name": "@", "value": "89.106.200.1"}],
+          "automatic_dns": {"available": false, "apply_url": null}
+        },
+        "ssl": {"active": true},
+        "created_at": "2026-03-17T13:26:34+00:00",
+        "updated_at": "2026-03-23T02:18:14+00:00"
+      }
+    ],
+    "links": {"first": "https://redirect.pizza/api/v1/domains?page=1", "next": null},
+    "meta": {"current_page": 1, "per_page": 20, "total": 4, "last_page": 1}
+  }
+}
+```
 
 ## Notes
 
